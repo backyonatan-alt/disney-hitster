@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Disney Hitster</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --hitster-pink: #f0286e;
+    --hitster-gold: #ffc850;
+    --hitster-dark: #1D2028;
+    --hitster-darker: #15171d;
+    --hitster-surface: #2b2b2b;
+    --hitster-cyan: #0693e3;
+    --hitster-purple: #9b51e0;
+    --text: #f1f1f1;
+    --text-muted: #888;
+    --success: #4ade80;
+    --danger: #f0286e;
+    --surface: rgba(255,255,255,0.07);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: 'Quicksand', 'Segoe UI', system-ui, sans-serif;
+    background: var(--hitster-darker);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+  body::before {
+    content: ''; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(1px 1px at 10% 15%, rgba(255,215,0,0.8), transparent),
+      radial-gradient(1px 1px at 25% 35%, rgba(255,255,255,0.6), transparent),
+      radial-gradient(1.5px 1.5px at 40% 10%, rgba(255,200,80,0.7), transparent),
+      radial-gradient(1px 1px at 55% 45%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1px 1px at 70% 20%, rgba(240,40,110,0.4), transparent),
+      radial-gradient(1.5px 1.5px at 85% 55%, rgba(255,215,0,0.6), transparent),
+      radial-gradient(1px 1px at 15% 65%, rgba(255,255,255,0.4), transparent),
+      radial-gradient(1px 1px at 50% 75%, rgba(255,200,80,0.5), transparent),
+      radial-gradient(1.5px 1.5px at 90% 80%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1px 1px at 30% 90%, rgba(240,40,110,0.3), transparent),
+      radial-gradient(1px 1px at 65% 85%, rgba(255,215,0,0.5), transparent),
+      radial-gradient(1px 1px at 80% 40%, rgba(255,255,255,0.4), transparent),
+      radial-gradient(1px 1px at 5% 50%, rgba(255,200,80,0.6), transparent),
+      radial-gradient(1.5px 1.5px at 45% 25%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1px 1px at 95% 10%, rgba(240,40,110,0.4), transparent);
+    animation: twinkle 4s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle { from { opacity: 0.6; } to { opacity: 1; } }
+  body::after {
+    content: ''; position: fixed; bottom: 0; left: 0; width: 100%; height: 120px; z-index: 0; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 120'%3E%3Cpath d='M0,120 L0,80 L50,80 L60,60 L70,80 L150,80 L160,70 L170,80 L250,80 L280,40 L290,30 L295,10 L300,0 L305,10 L310,30 L320,40 L350,80 L400,80 L420,60 L440,80 L500,80 L510,70 L520,80 L600,80 L610,65 L620,80 L700,80 L720,50 L740,80 L800,80 L800,120 Z' fill='%23111318' opacity='0.6'/%3E%3C/svg%3E") no-repeat bottom center;
+    background-size: cover;
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 20px; position: relative; z-index: 1; }
+  h1 { text-align: center; font-size: 2.8em; margin-bottom: 5px;
+    font-family: 'Cinzel Decorative', cursive;
+    background: linear-gradient(to right, var(--hitster-gold), #fff8dc, var(--hitster-gold));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    text-shadow: none; filter: drop-shadow(0 2px 8px rgba(255,200,80,0.3)); }
+  .subtitle { text-align: center; color: rgba(255,255,255,0.5); margin-bottom: 30px; font-size: 0.95em; letter-spacing: 2px; }
+
+  /* Setup Screen */
+  #setup { max-width: 500px; margin: 0 auto; }
+  .setup-section { background: var(--hitster-dark); border-radius: 16px; padding: 24px; margin-bottom: 16px; border: 1px solid rgba(255,255,255,0.06); }
+  .setup-section h3 { color: var(--hitster-gold); margin-bottom: 16px; font-family: 'Cinzel Decorative', cursive; }
+  label { display: block; margin-bottom: 8px; font-size: 0.9em; color: rgba(255,255,255,0.7); }
+  select, input[type="number"] {
+    width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(0,0,0,0.3); color: white; font-size: 1em; margin-bottom: 12px;
+  }
+  .player-name-input { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .player-name-input input {
+    flex: 1; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(0,0,0,0.3); color: white; font-size: 0.95em;
+  }
+  .player-name-input span { color: var(--hitster-gold); font-weight: bold; min-width: 24px; }
+  .btn {
+    padding: 14px 32px; border: none; border-radius: 12px; font-size: 1.1em; font-weight: bold;
+    cursor: pointer; transition: all 0.2s; display: inline-block;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--hitster-gold), #e6a800);
+    color: #1D2028; width: 100%; font-family: 'Cinzel Decorative', cursive; letter-spacing: 1px;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 4px 24px rgba(255,200,80,0.4); }
+  .btn-sm { padding: 8px 16px; font-size: 0.85em; border-radius: 8px; }
+  .btn-danger { background: var(--hitster-pink); color: white; }
+  .btn-success { background: var(--success); color: #1D2028; }
+  .btn-outline { background: transparent; border: 2px solid var(--hitster-gold); color: var(--hitster-gold); }
+  .btn-outline:hover { background: rgba(255,200,80,0.1); }
+  .btn-spotify { background: #1db954; color: white; transition: all 0.2s; }
+  .btn-spotify:hover { background: #1ed760; transform: translateY(-2px); box-shadow: 0 4px 20px rgba(29,185,84,0.4); }
+
+  /* Music playing animation */
+  .now-playing { display: none; align-items: center; justify-content: center; gap: 16px; margin: 20px auto; max-width: 400px; padding: 20px; border-radius: 16px; background: rgba(29,185,84,0.08); border: 1px solid rgba(29,185,84,0.2); }
+  .now-playing.active { display: flex; }
+  .eq-bars { display: flex; align-items: flex-end; gap: 3px; height: 40px; }
+  .eq-bars .bar { width: 5px; border-radius: 3px; background: linear-gradient(to top, #1db954, var(--hitster-gold)); animation: eqBounce 0.8s ease-in-out infinite alternate; }
+  .eq-bars .bar:nth-child(1) { height: 60%; animation-delay: 0s; }
+  .eq-bars .bar:nth-child(2) { height: 90%; animation-delay: 0.15s; }
+  .eq-bars .bar:nth-child(3) { height: 45%; animation-delay: 0.3s; }
+  .eq-bars .bar:nth-child(4) { height: 75%; animation-delay: 0.1s; }
+  .eq-bars .bar:nth-child(5) { height: 55%; animation-delay: 0.25s; }
+  .eq-bars .bar:nth-child(6) { height: 85%; animation-delay: 0.05s; }
+  .eq-bars .bar:nth-child(7) { height: 40%; animation-delay: 0.2s; }
+  .eq-bars.paused .bar { animation-play-state: paused; }
+  @keyframes eqBounce { 0% { transform: scaleY(0.3); } 100% { transform: scaleY(1); } }
+  .now-playing-text { color: rgba(255,255,255,0.6); font-size: 0.95em; font-weight: 600; letter-spacing: 1px; }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+  /* Game Screen */
+  #game { display: none; }
+  .game-header {
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--hitster-dark); border-radius: 16px; padding: 16px 24px; margin-bottom: 20px;
+    border: 1px solid rgba(255,255,255,0.06); flex-wrap: wrap; gap: 10px;
+  }
+  .current-player-display { font-size: 1.3em; font-weight: bold; }
+  .current-player-display span { color: var(--hitster-gold); }
+  .token-display { display: flex; align-items: center; gap: 6px; font-size: 1.1em; }
+  .token-icon { font-size: 1.3em; }
+
+  /* Card Area */
+  .card-area {
+    background: var(--hitster-dark); border-radius: 16px; padding: 24px; margin-bottom: 20px;
+    text-align: center; border: 1px solid rgba(255,255,255,0.06);
+  }
+  .song-card {
+    background: linear-gradient(135deg, #1a1c24, #252830);
+    border-radius: 20px; padding: 0; margin: 16px auto; max-width: 400px;
+    border: 2px solid rgba(255,200,80,0.25); position: relative; overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+  .song-card::before {
+    content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+    background: conic-gradient(from 0deg, transparent, rgba(255,200,80,0.04), transparent, rgba(240,40,110,0.04), transparent);
+    animation: sparkle 8s linear infinite;
+  }
+  @keyframes sparkle { to { transform: rotate(360deg); } }
+  .card-thumb {
+    width: 100%; height: 220px; object-fit: contain; display: block;
+    border-bottom: 2px solid rgba(255,200,80,0.15);
+    background: #111318;
+  }
+  .card-thumb-placeholder {
+    width: 100%; height: 220px; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #1e2030, #2a1a3e);
+    border-bottom: 2px solid rgba(255,200,80,0.15);
+    font-size: 4em; opacity: 0.15;
+  }
+  .song-card-content { position: relative; z-index: 1; padding: 20px 24px 24px; }
+  .song-title { font-size: 1.3em; font-weight: 700; color: var(--hitster-gold); margin-bottom: 6px; font-family: 'Cinzel Decorative', cursive; line-height: 1.3; }
+  .song-movie { font-size: 0.95em; color: var(--hitster-pink); margin-bottom: 4px; font-weight: 600; }
+  .song-year { font-size: 2.2em; font-weight: bold; color: var(--hitster-gold); margin-top: 10px; font-family: 'Cinzel Decorative', cursive; }
+  .song-year.hidden-year { color: rgba(255,255,255,0.1); }
+  .song-number { position: absolute; top: 12px; right: 16px; font-size: 0.8em; color: rgba(255,255,255,0.3); z-index:1; }
+
+  /* Actions */
+  .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+
+  /* Timeline */
+  .timeline-section { margin-bottom: 20px; }
+  .timeline-section h3 { color: var(--hitster-gold); margin-bottom: 12px; font-family: 'Cinzel Decorative', cursive; }
+  .timeline {
+    display: flex; gap: 8px; overflow-x: auto; padding: 16px 8px; min-height: 120px;
+    align-items: center; background: rgba(0,0,0,0.2); border-radius: 12px;
+  }
+  .timeline-card {
+    min-width: 120px; max-width: 140px; border-radius: 12px;
+    background: #1e2028; overflow: hidden;
+    border: 2px solid rgba(255,200,80,0.2); text-align: center; flex-shrink: 0;
+    font-size: 0.75em; cursor: default; transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+  .timeline-card .tc-thumb { width: 100%; height: 65px; object-fit: contain; display: block; background: #111318; }
+  .timeline-card .tc-body { padding: 8px 6px 10px; }
+  .timeline-card .tc-year { font-size: 1.4em; font-weight: bold; color: var(--hitster-gold); font-family: 'Cinzel Decorative', cursive; }
+  .timeline-card .tc-title { color: var(--text); margin-top: 3px; line-height: 1.2; }
+  .timeline-card .tc-movie { color: var(--hitster-pink); margin-top: 2px; font-size: 0.9em; }
+
+  /* Placement slots */
+  .placement-slot {
+    min-width: 80px; min-height: 100px; border: 2px dashed rgba(240,40,110,0.4);
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all 0.2s; flex-shrink: 0; padding: 8px;
+    color: rgba(240,40,110,0.6); font-size: 0.8em; text-align: center;
+  }
+  .placement-slot:hover { background: rgba(240,40,110,0.15); border-color: var(--hitster-pink); transform: scale(1.05); }
+
+  /* Players bar */
+  .players-bar {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px; margin-bottom: 20px;
+  }
+  .player-card {
+    background: var(--hitster-dark); border-radius: 12px; padding: 14px;
+    border: 2px solid transparent; transition: all 0.3s;
+  }
+  .player-card.active { border-color: var(--hitster-pink); box-shadow: 0 0 20px rgba(240,40,110,0.2); }
+  .player-card .p-name { font-weight: bold; font-size: 1.05em; }
+  .player-card .p-stats { font-size: 0.85em; color: rgba(255,255,255,0.6); margin-top: 4px; }
+  .player-card .p-tokens { color: var(--hitster-gold); }
+
+  /* Challenge overlay */
+  .overlay {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.8); z-index: 100; justify-content: center; align-items: center;
+  }
+  .overlay.show { display: flex; }
+  .overlay-content {
+    background: var(--hitster-dark); border-radius: 20px;
+    padding: 32px; max-width: 500px; width: 90%; text-align: center;
+    border: 2px solid var(--hitster-pink);
+  }
+  .overlay-content h2 { color: var(--hitster-pink); margin-bottom: 16px; font-size: 1.8em; font-family: 'Cinzel Decorative', cursive; }
+  .overlay-content p { margin-bottom: 16px; line-height: 1.5; }
+
+  /* Challenge timeline for challenger */
+  .challenge-timeline {
+    display: flex; gap: 6px; overflow-x: auto; padding: 12px 4px;
+    align-items: center; justify-content: center; flex-wrap: wrap;
+  }
+  .challenge-slot {
+    padding: 8px 14px; border: 2px dashed var(--hitster-pink); border-radius: 8px;
+    cursor: pointer; transition: all 0.2s; font-size: 0.8em; color: var(--hitster-pink);
+  }
+  .challenge-slot:hover { background: rgba(240,40,110,0.2); transform: scale(1.05); }
+
+  /* Result animation */
+  .result-banner {
+    font-size: 1.5em; font-weight: bold; padding: 16px; border-radius: 12px; margin: 16px 0;
+    animation: popIn 0.3s ease-out;
+  }
+  @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .result-correct { background: rgba(74,222,128,0.2); color: var(--success); border: 2px solid var(--success); }
+  .result-wrong { background: rgba(248,113,113,0.2); color: var(--danger); border: 2px solid var(--danger); }
+
+  /* Winner screen */
+  #winner { display: none; text-align: center; padding: 60px 20px; }
+  #winner h1 { font-size: 3em; margin-bottom: 20px; font-family: 'Cinzel Decorative', cursive; }
+  .winner-name { font-size: 2em; color: var(--hitster-gold); font-weight: bold; font-family: 'Cinzel Decorative', cursive; }
+  .confetti { font-size: 3em; margin: 20px 0; }
+
+  /* Coop display */
+  .coop-info { background: rgba(74,222,128,0.1); border: 1px solid var(--success); border-radius: 12px; padding: 14px; margin-bottom: 16px; text-align: center; }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    h1 { font-size: 1.8em; }
+    .song-card { max-width: 100%; }
+    .card-thumb, .card-thumb-placeholder { height: 160px; }
+    .game-header { flex-direction: column; text-align: center; }
+    .players-bar { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Disney Hitster</h1>
+  <p class="subtitle">Place the songs in chronological order on your timeline!</p>
+
+  <!-- SETUP SCREEN -->
+  <div id="setup">
+    <div class="setup-section">
+      <h3>Game Mode</h3>
+      <label>Mode</label>
+      <select id="gameMode">
+        <option value="competitive">Competitive</option>
+        <option value="cooperative">Cooperative</option>
+      </select>
+      <label>Difficulty</label>
+      <select id="difficulty">
+        <option value="original">Original - Guess movie & song to earn tokens</option>
+        <option value="pro">Pro - Must guess movie & song to keep cards (5 tokens)</option>
+        <option value="expert">Expert - Must guess movie, song & exact year (3 tokens)</option>
+      </select>
+    </div>
+    <div class="setup-section">
+      <h3>Players</h3>
+      <label>Number of Players</label>
+      <select id="numPlayers">
+        <option value="2">2 Players</option>
+        <option value="3">3 Players</option>
+        <option value="4" selected>4 Players</option>
+        <option value="5">5 Players</option>
+        <option value="6">6 Players</option>
+        <option value="7">7 Players</option>
+        <option value="8">8 Players</option>
+        <option value="9">9 Players</option>
+        <option value="10">10 Players</option>
+      </select>
+      <div id="playerNames"></div>
+    </div>
+    <div class="setup-section">
+      <h3>Win Condition</h3>
+      <label>Cards needed to win</label>
+      <input type="number" id="winCards" value="10" min="3" max="20">
+    </div>
+    <button class="btn btn-primary" onclick="startGame()">Start Game</button>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="game">
+    <div class="game-header">
+      <div class="current-player-display">Turn: <span id="currentPlayerName"></span></div>
+      <div class="token-display">
+        <span class="token-icon">&#11088;</span>
+        <span id="currentTokens">0</span> Tokens
+      </div>
+      <div>
+        <span id="deckCount">0</span> cards left
+      </div>
+    </div>
+
+    <div id="coopInfo" class="coop-info" style="display:none;">
+      <strong>Cooperative Mode</strong> |
+      Tokens: <span id="coopTokens">5</span> |
+      Cards: <span id="coopCards">0</span> / <span id="coopGoal">10</span>
+    </div>
+
+    <div class="players-bar" id="playersBar"></div>
+
+    <div class="card-area" id="cardArea">
+      <h3 id="phaseTitle">Listen to the song!</h3>
+      <div id="spotifyWrapper" style="margin:16px auto; max-width:400px;">
+        <div id="spotifyEmbed" style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;"></div>
+        <div class="now-playing" id="nowPlaying">
+          <div class="eq-bars" id="eqBars">
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+          </div>
+          <span class="now-playing-text">Now Playing...</span>
+        </div>
+        <button class="btn btn-spotify" id="playBtn" onclick="togglePlay()" style="width:100%; font-size:1.2em; padding:18px; border-radius:12px; display:none;">
+          &#9654; Play Song
+        </button>
+      </div>
+      <div class="song-card" id="songCard">
+        <div id="cardThumb" class="card-thumb-placeholder">&#9834;</div>
+        <div class="song-number" id="songNumber"></div>
+        <div class="song-card-content">
+          <div class="song-title" id="cardTitle">???</div>
+          <div class="song-movie" id="cardMovie"></div>
+          <div class="song-year hidden-year" id="cardYear">????</div>
+        </div>
+      </div>
+      <div id="resultArea"></div>
+      <div class="actions" id="actionButtons"></div>
+    </div>
+
+    <div class="timeline-section" id="timelineSection">
+      <h3 id="timelineLabel">Your Timeline</h3>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </div>
+
+  <!-- WINNER SCREEN -->
+  <div id="winner">
+    <div class="confetti">&#127881; &#127775; &#127881;</div>
+    <h1>HITSTER!</h1>
+    <div class="winner-name" id="winnerName"></div>
+    <p style="margin-top:20px; font-size:1.2em;">is the Disney Hitster Champion!</p>
+    <button class="btn btn-primary" style="margin-top:30px; max-width:300px;" onclick="location.reload()">Play Again</button>
+  </div>
+
+  <!-- CHALLENGE OVERLAY -->
+  <div class="overlay" id="challengeOverlay">
+    <div class="overlay-content">
+      <h2>HITSTER Challenge!</h2>
+      <p id="challengeText"></p>
+      <div id="challengerSelect"></div>
+      <div id="challengeTimeline" class="challenge-timeline"></div>
+      <div class="actions" style="margin-top:16px;">
+        <button class="btn btn-sm btn-outline" onclick="cancelChallenge()">No Challenge</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOKEN ACTION OVERLAY -->
+  <div class="overlay" id="tokenOverlay">
+    <div class="overlay-content">
+      <h2>Use Tokens</h2>
+      <p id="tokenText"></p>
+      <div class="actions" style="margin-top:16px;" id="tokenActions"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://open.spotify.com/embed/iframe-api/v1"></script>
+<script>
+// ─── SPOTIFY PLAYER ───
+let spotifyController = null;
+let spotifyReady = false;
+let pendingTrackId = null;
+let isPlaying = false;
+
+window.onSpotifyIframeApiReady = (IFrameAPI) => {
+  spotifyReady = true;
+  const el = document.getElementById('spotifyEmbed');
+  const options = { uri: 'spotify:track:2W8gLHUnOwEanO3ei2tiW4', width: 1, height: 1 };
+  IFrameAPI.createController(el, options, (controller) => {
+    spotifyController = controller;
+    controller.addListener('playback_update', (e) => {
+      isPlaying = !e.data.isPaused;
+      updatePlayBtn();
+    });
+    if (pendingTrackId) {
+      controller.loadUri('spotify:track:' + pendingTrackId);
+      pendingTrackId = null;
+    }
+  });
+};
+
+function loadTrack(trackId) {
+  if (spotifyController) {
+    spotifyController.loadUri('spotify:track:' + trackId);
+    isPlaying = false;
+    updatePlayBtn();
+  } else {
+    pendingTrackId = trackId;
+  }
+}
+
+function togglePlay() {
+  if (spotifyController) {
+    spotifyController.togglePlay();
+  }
+}
+
+function stopPlayback() {
+  if (spotifyController && isPlaying) {
+    spotifyController.togglePlay();
+    isPlaying = false;
+    updatePlayBtn();
+  }
+}
+
+function updatePlayBtn() {
+  const btn = document.getElementById('playBtn');
+  const np = document.getElementById('nowPlaying');
+  const eq = document.getElementById('eqBars');
+  if (btn) {
+    btn.innerHTML = isPlaying ? '&#9646;&#9646; Pause' : '&#9654; Play Song';
+  }
+  if (np && eq) {
+    if (isPlaying) {
+      np.classList.add('active');
+      eq.classList.remove('paused');
+    } else if (np.classList.contains('active')) {
+      eq.classList.add('paused');
+    }
+  }
+}
+
+// ─── SONG DATABASE ───
+const SONGS = [
+  {title:"When You Wish Upon a Star",movie:"Pinocchio",year:1940,sid:"2W8gLHUnOwEanO3ei2tiW4"},
+  {title:"Let It Go",movie:"Frozen",year:2013,sid:"600HVBpzF1WfBdaRwbEvLz"},
+  {title:"A Whole New World",movie:"Aladdin",year:1992,sid:"1S9Rw3ETeDYzDdrRWXKhn3"},
+  {title:"Whistle While You Work",movie:"Snow White",year:1937,sid:"1ai54RVIzu7IKebNbPEwMv"},
+  {title:"Someday My Prince Will Come",movie:"Snow White",year:1937,sid:"2g32C14c37DqKECrvOHnZu"},
+  {title:"Zip-A-Dee-Doo-Dah",movie:"Song of the South",year:1946,sid:"7bZC2XpjbM128a6kHiZxFw"},
+  {title:"Can You Feel the Love Tonight",movie:"The Lion King",year:1994,sid:"6TL9gJE5JibG8QR6n26eCS"},
+  {title:"Beauty and the Beast",movie:"Beauty and the Beast",year:1991,sid:"4UPZJIxZPYrOvHrG6lkoR4"},
+  {title:"Circle of Life",movie:"The Lion King",year:1994,sid:"2mFG5xZ9Uz9v4ks0QnwK5i"},
+  {title:"Heigh Ho",movie:"Snow White",year:1937,sid:"4XjBPaPcclm45g7jqxs80O"},
+  {title:"You'll Be in My Heart",movie:"Tarzan",year:1999,sid:"1fTDYdx5zYfWJSX0JlKO8o"},
+  {title:"We Don't Talk About Bruno",movie:"Encanto",year:2021,sid:"52xJxFP6TqMuO4Yt0eOkMz"},
+  {title:"Under the Sea",movie:"The Little Mermaid",year:1989,sid:"17lsOIaN3r9s4wm0OkwQJ4"},
+  {title:"Hakuna Matata",movie:"The Lion King",year:1994,sid:"5k3U0OGYBccHdKJJu3HrUN"},
+  {title:"The Bare Necessities",movie:"The Jungle Book",year:1967,sid:"7h5crXBSY5SSpXRIlklv74"},
+  {title:"The Climb",movie:"Hannah Montana: The Movie",year:2009,sid:"6msYr7fWUviWm7T8b7DWXS"},
+  {title:"Colors of the Wind",movie:"Pocahontas",year:1995,sid:"1OYOLWqKmhkFIx2KC9ek1a"},
+  {title:"You're Welcome",movie:"Moana",year:2016,sid:"6U4VqEHy4n5VeiH4pQPL24"},
+  {title:"Supercalifragilisticexpialidocious",movie:"Mary Poppins",year:1964,sid:"7fImDWw5bcUhRbZ0w1ny4J"},
+  {title:"Do You Want to Build a Snowman?",movie:"Frozen",year:2013,sid:"2yi7HZrBOC4bMUSTcs4VK6"},
+  {title:"You've Got a Friend in Me",movie:"Toy Story",year:1995,sid:"2stkLJ0JNcXkIRDNF3ld6c"},
+  {title:"Chim Chim Cheree",movie:"Mary Poppins",year:1964,sid:"0IKYsgkoaylTKGzrlfrpu7"},
+  {title:"A Dream Is a Wish Your Heart Makes",movie:"Cinderella",year:1950,sid:"3uVkugZz6yCTw5Z8sDI19F"},
+  {title:"Be Our Guest",movie:"Beauty and the Beast",year:1991,sid:"6btdYzQ8eZFBrOlUKVHuz0"},
+  {title:"Go the Distance",movie:"Hercules",year:1997,sid:"6Cm2obgFRdd1IcTR6FnbiS"},
+  {title:"I Wanna Be Like You",movie:"The Jungle Book",year:1967,sid:"6DpObUMjHqtAiguRNoiH9M"},
+  {title:"Cruella de Vil",movie:"101 Dalmatians",year:1961,sid:"2tkIIkF3CPqsmYhsncNEGN"},
+  {title:"Kiss the Girl",movie:"The Little Mermaid",year:1989,sid:"4HGIPyqDxSf863tPOwXiLJ"},
+  {title:"How Far I'll Go",movie:"Moana",year:2016,sid:"6mb6lVLNrcUgLnEN8QnDJd"},
+  {title:"Part of Your World",movie:"The Little Mermaid",year:1989,sid:"7tUSJY4nsDBJTjd1UXKRsT"},
+  {title:"Life Is a Highway",movie:"Cars",year:2006,sid:"5YbeJyTQkdSAWe1Ie4sLAl"},
+  {title:"I'll Make a Man Out of You",movie:"Mulan",year:1998,sid:"28UMEtwyUUy5u0UWOVHwiI"},
+  {title:"Give a Little Whistle",movie:"Pinocchio",year:1940,sid:"16Ekkvg5dxPVdDo5Ys30j8"},
+  {title:"Bibbidi-Bobbidi-Boo",movie:"Cinderella",year:1950,sid:"50ssiEHx556vul2XyUbxwU"},
+  {title:"Into the Unknown",movie:"Frozen 2",year:2019,sid:"3Z0oQ8r78OUaHvGPiDBR3W"},
+  {title:"Baby Mine",movie:"Dumbo",year:1941,sid:"5LLc5PMYsumWanLvgr7DCB"},
+  {title:"Friend Like Me",movie:"Aladdin",year:1992,sid:"70uZXOG2KTAHwcAgp4QyYr"},
+  {title:"Reflection",movie:"Mulan",year:1998,sid:"4ASPjY65S7crmZBHML0L8d"},
+  {title:"You Can Fly!",movie:"Peter Pan",year:1953,sid:"2vlrJw5Noc15exKRvy8FPd"},
+  {title:"A Spoonful of Sugar",movie:"Mary Poppins",year:1964,sid:"29bQPrp6BT0w3kaXTqIo8A"},
+  {title:"Surface Pressure",movie:"Encanto",year:2021,sid:"760jhRscwGbIIe1m1IIQpU"},
+  {title:"Winnie the Pooh",movie:"Winnie the Pooh",year:1966,sid:"3iCaQoDPNVPdamIcY8EsvP"},
+  {title:"I Won't Say I'm in Love",movie:"Hercules",year:1997,sid:"0PKmDncVOiNQLO6D1P6PXi"},
+  {title:"Everybody Wants to Be a Cat",movie:"The Aristocats",year:1970,sid:"3uZIfWx5ridUBQevmgHDUt"},
+  {title:"Second Star to the Right",movie:"Peter Pan",year:1953,sid:"2q1LwxkM3q9L96cPrykyzd"},
+  {title:"I Just Can't Wait to Be King",movie:"The Lion King",year:1994,sid:"5nhu997by8UhfvUZkw0eyc"},
+  {title:"Once Upon a Dream",movie:"Sleeping Beauty",year:1959,sid:"2urMIG2y7CsnH206CxykV0"},
+  {title:"Just Around the Riverbend",movie:"Pocahontas",year:1995,sid:"2Sovh03ENcoG1RYGK2MPPo"},
+  {title:"I've Got No Strings",movie:"Pinocchio",year:1940,sid:"3748MBUpQ3Pg6V6moISciC"},
+  {title:"One Jump Ahead",movie:"Aladdin",year:1992,sid:"4iNdKVQsCUGiLCgfMjEwqX"},
+  {title:"When She Loved Me",movie:"Toy Story 2",year:1999,sid:"0vFJC16vkmxDqh5K2Hv5y6"},
+  {title:"He's a Tramp",movie:"Lady and the Tramp",year:1955,sid:"5KtVv7pgLIgjKrAXK2Zehc"},
+  {title:"Bella Notte",movie:"Lady and the Tramp",year:1955,sid:"6suDwyuHm9aTkEGEd5FSNf"},
+  {title:"Why Should I Worry?",movie:"Oliver & Company",year:1988,sid:"3gH3AxHKptBuYVcJilLCeR"},
+  {title:"Oo-De-Lally",movie:"Robin Hood",year:1973,sid:"1jgX1wl38f59WX56qBNsVf"},
+  {title:"Little Wonders",movie:"Meet the Robinsons",year:2007,sid:"43wrZtF5aI1s49UgyAp44a"},
+  {title:"If I Didn't Have You",movie:"Monsters Inc.",year:2001,sid:"1p71gtNQ7bolivNnzmNGAu"},
+  {title:"Let's Get Together",movie:"The Parent Trap",year:1961,sid:"0PigsGM3TNv2tfplW8cJ7j"},
+  {title:"Belle",movie:"Beauty and the Beast",year:1991,sid:"5yPlDgL0QTAPHD5cZimpJa"},
+  {title:"The Unbirthday Song",movie:"Alice in Wonderland",year:1951,sid:"5t0tbaIH7RCrKODgLGJNp1"},
+  {title:"Prince Ali",movie:"Aladdin",year:1992,sid:"46Aa56AO899MtOVZoPmhuV"},
+  {title:"Love Is an Open Door",movie:"Frozen",year:2013,sid:"5LclDFDyfbiCuBRNcKbM33"},
+  {title:"Gaston",movie:"Beauty and the Beast",year:1991,sid:"1GsDYRxCw8fddUXuLTxjqS"},
+  {title:"Someday",movie:"The Hunchback of Notre Dame",year:1996,sid:"0LY1DGU1xAWJOFHTMLYBMS"},
+  {title:"Poor Unfortunate Souls",movie:"The Little Mermaid",year:1989,sid:"3tqHzZdmYGkTYiwuXTRT3Z"},
+  {title:"Strangers Like Me",movie:"Tarzan",year:1999,sid:"3T74kgnbHw8JqkYGJKD4Tl"},
+  {title:"I See the Light",movie:"Tangled",year:2010,sid:"6klpXs2uAjagnZMFkt4qkl"},
+  {title:"Candle on the Water",movie:"Pete's Dragon",year:1977,sid:"74UZSX03wVCDrZoQQ0d2ZV"},
+  {title:"Real Gone",movie:"Cars",year:2006,sid:"5iPrRNkXHFbUV8IIDrXNXc"},
+  {title:"Breaking Free",movie:"High School Musical",year:2006,sid:"1HCzjZwUno0N4mlrQwARG7"},
+  {title:"Once Upon a Time in New York City",movie:"Oliver & Company",year:1988,sid:"3GyU4gHxuhybQMVFBWwdzP"},
+  {title:"The Wonderful Thing About Tiggers",movie:"Winnie the Pooh",year:1968,sid:"6TISqLbw3PppwZunuMhwjI"},
+  {title:"Hi-Diddle-Dee-Dee",movie:"Pinocchio",year:1940,sid:"3A28rlXHmzU2PEUWODACJk"},
+  {title:"For the First Time in Forever",movie:"Frozen",year:2013,sid:"2k4iD2qFZ0HuyJBEeTrTgl"},
+  {title:"So This Is Love",movie:"Cinderella",year:1950,sid:"1EwRMgWXS9U8Oet39tlYwY"},
+  {title:"True to Your Heart",movie:"Mulan",year:1998,sid:"27OZEKYe7lxulKiGe8sg4B"},
+  {title:"Best of Friends",movie:"The Fox and the Hound",year:1981,sid:"3lP9eoNsz04dMCfPIG0PpK"},
+  {title:"Feed the Birds",movie:"Mary Poppins",year:1964,sid:"4P73qgh9VA1S9Hct6VhLI4"},
+  {title:"I'll Try",movie:"Return to Never Land",year:2002,sid:"3memTsGG4gvEvzGYjvYUUq"},
+  {title:"Remember Me",movie:"Coco",year:2017,sid:"5AGZJ64xR8LtVBrHSjPqw3"},
+  {title:"Look Through My Eyes",movie:"Brother Bear",year:2003,sid:"400abutrj9yS5YBkd3fE6P"},
+  {title:"Show Yourself",movie:"Frozen 2",year:2019,sid:"50WeOnXhM1H7AZEeIDoWfZ"},
+  {title:"Un Poco Loco",movie:"Coco",year:2017,sid:"68clMtCKOjuXziJhpTfzDg"},
+  {title:"Shiny",movie:"Moana",year:2016,sid:"1IZwCzAmaFmmdJj0cmhaax"},
+  {title:"Mother Knows Best",movie:"Tangled",year:2010,sid:"1lOSxJNCLvWm2bYaTcTSmK"},
+  {title:"I've Got a Dream",movie:"Tangled",year:2010,sid:"0TCt7OFRdD8PQ6vTRQxNgQ"},
+  {title:"Almost There",movie:"The Princess and the Frog",year:2009,sid:"3aJgAgTI9srxcTuyzVDtkm"},
+  {title:"Friends on the Other Side",movie:"The Princess and the Frog",year:2009,sid:"1xQBlIIAZZtekq4pyCp2Lw"},
+  {title:"Down in New Orleans",movie:"The Princess and the Frog",year:2009,sid:"4T9Jpft8jvZAP57aE3VdCt"},
+  {title:"That's How You Know",movie:"Enchanted",year:2007,sid:"1OzSfjFW08DTD51XoNnog7"},
+  {title:"Hawaiian Roller Coaster Ride",movie:"Lilo & Stitch",year:2002,sid:"6lFJxmeD3Vak3nnoB9bDAi"},
+  {title:"God Help the Outcasts",movie:"The Hunchback of Notre Dame",year:1996,sid:"67KymXb4OUQtUlO31EFOjS"},
+  {title:"Out There",movie:"The Hunchback of Notre Dame",year:1996,sid:"4YZIDUeLKfzMiYMYMXTZXx"},
+  {title:"Hellfire",movie:"The Hunchback of Notre Dame",year:1996,sid:"4rp9YObc6Q5xc6X1S8c7m9"},
+  {title:"A Girl Worth Fighting For",movie:"Mulan",year:1998,sid:"5IW1qD693FHm4wpzeFkDiU"},
+  {title:"Zero to Hero",movie:"Hercules",year:1997,sid:"7dLUn1VT1rrtcrZWzTOH5P"},
+  {title:"This Wish",movie:"Wish",year:2023,sid:"4jHR4FSlDwxSZOZp5s9Hyx"},
+  {title:"What Else Can I Do?",movie:"Encanto",year:2021,sid:"5VfponKOESCHeZAuLpO6vH"},
+  {title:"Waiting on a Miracle",movie:"Encanto",year:2021,sid:"3oRW9ZGPRbLRMneQ5lwflt"},
+  {title:"Fixer Upper",movie:"Frozen",year:2013,sid:"5covTs92HnHJwAWrXF7l14"},
+  {title:"This Is Halloween",movie:"The Nightmare Before Christmas",year:1993,sid:"1a9PceTCXvQilDDwhoCflL"},
+  {title:"What's This?",movie:"The Nightmare Before Christmas",year:1993,sid:"3cBcwjHlOnvfGf6tvJyXEI"},
+  {title:"Jack's Lament",movie:"The Nightmare Before Christmas",year:1993,sid:"7I7ktu1rrFYA3lzP2a5FwE"},
+  {title:"Oogie Boogie's Song",movie:"The Nightmare Before Christmas",year:1993,sid:"42RRBvvZNs8QOW9I6xSCb6"},
+  {title:"Making Christmas",movie:"The Nightmare Before Christmas",year:1993,sid:"22vKvlB1WsFIlaqDFQtLsU"},
+  {title:"Stand Out",movie:"A Goofy Movie",year:1995,sid:"48UDhM2xL9wUuYLfrpK2Jv"},
+  {title:"Eye to Eye",movie:"A Goofy Movie",year:1995,sid:"7lPxGs556PD8H3bUd9LzHp"},
+  {title:"After Today",movie:"A Goofy Movie",year:1995,sid:"79oesFYaS2VT39ShdA19u9"},
+  {title:"Touch the Sky",movie:"Brave",year:2012,sid:"2dSzuz0m6CVUYZ0bFykYZI"},
+  {title:"Immortals",movie:"Big Hero 6",year:2014,sid:"7iyIleLfoTXbUVlch3CVFw"},
+  {title:"I'm Still Here",movie:"Treasure Planet",year:2002,sid:"6BfOhpHADzrvKN2kMPTMPv"},
+  {title:"My Funny Friend and Me",movie:"The Emperor's New Groove",year:2000,sid:"3VNVHB1pa63RIokenb7EKt"},
+  {title:"Try Everything",movie:"Zootopia",year:2016,sid:"4THhG6r7WNnh5j8AtiUiSI"},
+  {title:"When Will My Life Begin",movie:"Tangled",year:2010,sid:"03xWMkKEbeO4SnylA53ipj"},
+  {title:"Arabian Nights",movie:"Aladdin",year:1992,sid:"0CKmN3Wwk8W4zjU0pqq2cv"},
+  {title:"Be Prepared",movie:"The Lion King",year:1994,sid:"1zEtUGZZ1rDsBtUfc97Hml"},
+  {title:"Someone's Waiting for You",movie:"The Rescuers",year:1977,sid:"20GJ94KHYugkULE81t7t4e"},
+  {title:"We Know the Way",movie:"Moana",year:2016,sid:"3C4WmF4klgfmb6GzW8DEdX"},
+  {title:"Where You Are",movie:"Moana",year:2016,sid:"3dqvOY7rpOaVmINACruTNc"},
+  {title:"He Lives in You",movie:"The Lion King 2",year:1998,sid:"2ahrqdsWQEbDkZqE7nwbaT"},
+  {title:"Love Will Find a Way",movie:"The Lion King 2",year:1998,sid:"6CxNCBE7RY7UGwNTI2dGgA"},
+  {title:"Not in Nottingham",movie:"Robin Hood",year:1973,sid:"6zDAiAZv43jnQWg0ra3K29"},
+  {title:"Dig a Little Deeper",movie:"The Princess and the Frog",year:2009,sid:"3Us0AkLRBlv30wKyoXzRK9"},
+  {title:"Topsy Turvy",movie:"The Hunchback of Notre Dame",year:1996,sid:"1veJ61x17GJekNt4o2E2Ie"},
+  {title:"Something There",movie:"Beauty and the Beast",year:1991,sid:"3HBMlmS0R5CWtdIa7PYMHH"},
+  {title:"Son of Man",movie:"Tarzan",year:1999,sid:"0PCpQRd0hMAWjBLOmJdR7X"},
+  {title:"Trashin' the Camp",movie:"Tarzan",year:1999,sid:"1XdC8YAo0ltB1FJGyksOKq"},
+  {title:"Start of Something New",movie:"High School Musical",year:2006,sid:"3xJQrt8DEUrJ0gcEzlM7vQ"},
+  {title:"We're All in This Together",movie:"High School Musical",year:2006,sid:"1JcYZ5RV2qbJIbqgEgmfSl"},
+  {title:"Bop to the Top",movie:"High School Musical",year:2006,sid:"5SRphKks20kF6SjtseKcUt"},
+  {title:"Gotta Go My Own Way",movie:"High School Musical 2",year:2007,sid:"3Dxi7H1jdRftAzpYxzUPy2"},
+  {title:"Speechless",movie:"Aladdin (2019)",year:2019,sid:"0XPsOSYzDJZJArevQNm2AR"},
+  {title:"Spirit",movie:"The Lion King (2019)",year:2019,sid:"6ucmgsair6pvRYfwgvI6e0"},
+  {title:"Evermore",movie:"Beauty and the Beast (2017)",year:2017,sid:"3Yn97I3qIj7Px0Bi4rkD2q"},
+  {title:"The World Es Mi Familia",movie:"Coco",year:2017,sid:"6myQI0BFJNyW8MKkNH35Fh"},
+  {title:"Rotten to the Core",movie:"Descendants",year:2015,sid:"1BmhjIgrRyBZuaUsEWGgN9"},
+  {title:"Loyal Brave True",movie:"Mulan (2020)",year:2020,sid:"3gy8PSkBSyvPyWZazgQn0F"},
+  {title:"Ma Belle Evangeline",movie:"The Princess and the Frog",year:2009,sid:"2P8QqrZ42YNP8Ao5uRMLO0"},
+  {title:"When We're Human",movie:"The Princess and the Frog",year:2009,sid:"2g2kJZcu1cFTw4aKE7w9Iq"},
+  {title:"The Mob Song",movie:"Beauty and the Beast",year:1991,sid:"0wKpwcebNS9Fkw7oMbSffP"},
+  {title:"Perfect World",movie:"The Emperor's New Groove",year:2000,sid:"7v71C5J9N2CboU7iEPysXX"},
+  {title:"We Are One",movie:"The Lion King 2",year:1998,sid:"0Qz6rnFScHPUAUfvNAVS5Y"},
+  {title:"Upendi",movie:"The Lion King 2",year:1998,sid:"6RJayUS0XvdWGt0d2HTKTH"},
+  {title:"On My Way",movie:"Brother Bear",year:2003,sid:"7wjiMdiSgsL9Vkrwb10Num"},
+  {title:"He Mele No Lilo",movie:"Lilo & Stitch",year:2002,sid:"43CPZZnuEm6huXdm1PCa5w"},
+  {title:"Steady as the Beating Drum",movie:"Pocahontas",year:1995,sid:"3ucQ79AIl1TLTdep32JM20"},
+  {title:"The Gospel Truth",movie:"Hercules",year:1997,sid:"6uW03WHG3qv2FzxPIW6SUP"},
+  {title:"One Last Hope",movie:"Hercules",year:1997,sid:"0Z06gAgsGv5hsLzvC06XMP"},
+  {title:"Savages",movie:"Pocahontas",year:1995,sid:"3mkYrCBuaYagKVMryMOBEm"},
+];
+
+// ─── MOVIE THUMBNAILS ───
+const WIKI_MAP = {
+  "Pinocchio":"Pinocchio_(1940_film)","Frozen":"Frozen_(2013_film)","Aladdin":"Aladdin_(1992_Disney_film)",
+  "Snow White":"Snow_White_and_the_Seven_Dwarfs_(1937_film)","Song of the South":"Song_of_the_South",
+  "The Lion King":"The_Lion_King","Beauty and the Beast":"Beauty_and_the_Beast_(1991_film)",
+  "Tarzan":"Tarzan_(1999_film)","Encanto":"Encanto_(film)","The Little Mermaid":"The_Little_Mermaid_(1989_film)",
+  "The Jungle Book":"The_Jungle_Book_(1967_film)","Hannah Montana: The Movie":"Hannah_Montana:_The_Movie",
+  "Pocahontas":"Pocahontas_(1995_film)","Moana":"Moana_(2016_film)","Mary Poppins":"Mary_Poppins_(film)",
+  "Toy Story":"Toy_Story","Cinderella":"Cinderella_(1950_film)","Hercules":"Hercules_(1997_film)",
+  "101 Dalmatians":"One_Hundred_and_One_Dalmatians","Cars":"Cars_(film)","Mulan":"Mulan_(1998_film)",
+  "Frozen 2":"Frozen_II","Dumbo":"Dumbo_(1941_film)","Peter Pan":"Peter_Pan_(1953_film)",
+  "Winnie the Pooh":"The_Many_Adventures_of_Winnie_the_Pooh","The Aristocats":"The_Aristocats",
+  "Sleeping Beauty":"Sleeping_Beauty_(1959_film)","Toy Story 2":"Toy_Story_2",
+  "Lady and the Tramp":"Lady_and_the_Tramp","Oliver & Company":"Oliver_%26_Company",
+  "Robin Hood":"Robin_Hood_(1973_film)","Meet the Robinsons":"Meet_the_Robinsons",
+  "Monsters Inc.":"Monsters,_Inc.","The Parent Trap":"The_Parent_Trap_(1961_film)",
+  "Alice in Wonderland":"Alice_in_Wonderland_(1951_film)",
+  "The Hunchback of Notre Dame":"The_Hunchback_of_Notre_Dame_(1996_film)",
+  "Tangled":"Tangled","Pete's Dragon":"Pete's_Dragon","High School Musical":"High_School_Musical",
+  "The Fox and the Hound":"The_Fox_and_the_Hound","Return to Never Land":"Return_to_Never_Land",
+  "Coco":"Coco_(2017_film)","Brother Bear":"Brother_Bear",
+  "The Princess and the Frog":"The_Princess_and_the_Frog","Enchanted":"Enchanted_(film)",
+  "Lilo & Stitch":"Lilo_%26_Stitch","Wish":"Wish_(2023_film)",
+  "The Nightmare Before Christmas":"The_Nightmare_Before_Christmas",
+  "A Goofy Movie":"A_Goofy_Movie","Brave":"Brave_(2012_film)",
+  "Big Hero 6":"Big_Hero_6_(film)","Zootopia":"Zootopia",
+  "Treasure Planet":"Treasure_Planet","The Emperor's New Groove":"The_Emperor%27s_New_Groove",
+  "The Rescuers":"The_Rescuers","The Lion King 2":"The_Lion_King_II:_Simba%27s_Pride",
+  "Descendants":"Descendants_(2015_film)","High School Musical 2":"High_School_Musical_2",
+  "Aladdin (2019)":"Aladdin_(2019_film)","The Lion King (2019)":"The_Lion_King_(2019_film)",
+  "Beauty and the Beast (2017)":"Beauty_and_the_Beast_(2017_film)","Mulan (2020)":"Mulan_(2020_film)",
+};
+const thumbCache = {};
+
+async function fetchThumb(movie) {
+  if (thumbCache[movie]) return thumbCache[movie];
+  const wiki = WIKI_MAP[movie];
+  if (!wiki) return null;
+  try {
+    const r = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(wiki)}`);
+    const d = await r.json();
+    const url = d.thumbnail?.source || null;
+    thumbCache[movie] = url;
+    return url;
+  } catch { thumbCache[movie] = null; return null; }
+}
+
+function setCardThumb(movie) {
+  const el = document.getElementById('cardThumb');
+  const cached = thumbCache[movie];
+  if (cached) {
+    el.outerHTML = `<img class="card-thumb" id="cardThumb" src="${cached}" alt="${movie}">`;
+  } else {
+    el.outerHTML = `<div class="card-thumb-placeholder" id="cardThumb">&#9834;</div>`;
+    fetchThumb(movie).then(url => {
+      const el2 = document.getElementById('cardThumb');
+      if (url && el2) el2.outerHTML = `<img class="card-thumb" id="cardThumb" src="${url}" alt="${movie}">`;
+    });
+  }
+}
+
+function getThumbHtml(movie, height) {
+  const url = thumbCache[movie];
+  if (url) return `<img class="tc-thumb" src="${url}" alt="${movie}" style="height:${height}px;">`;
+  // Fire off a fetch for next time
+  if (!thumbCache.hasOwnProperty(movie)) fetchThumb(movie);
+  return '';
+}
+
+// ─── GAME STATE ───
+let state = {
+  mode: 'competitive',
+  difficulty: 'original',
+  players: [],
+  currentPlayerIdx: 0,
+  deck: [],
+  currentCard: null,
+  phase: 'listen', // listen, place, reveal, challenge, next
+  winCards: 10,
+  coopTokens: 5,
+  coopTimeline: [],
+  challengerIdx: -1,
+  challengePosition: -1,
+};
+
+// ─── SETUP ───
+const numPlayersEl = document.getElementById('numPlayers');
+const playerNamesEl = document.getElementById('playerNames');
+const gameModeEl = document.getElementById('gameMode');
+
+function updatePlayerInputs() {
+  const n = parseInt(numPlayersEl.value);
+  const isCoop = gameModeEl.value === 'cooperative';
+  playerNamesEl.innerHTML = '';
+  if (isCoop) {
+    playerNamesEl.innerHTML = '<p style="color:rgba(255,255,255,0.5);font-size:0.9em;">All players work as one team!</p>';
+    return;
+  }
+  for (let i = 0; i < n; i++) {
+    const div = document.createElement('div');
+    div.className = 'player-name-input';
+    div.innerHTML = `<span>${i+1}</span><input type="text" placeholder="Player ${i+1}" id="pname${i}">`;
+    playerNamesEl.appendChild(div);
+  }
+}
+numPlayersEl.addEventListener('change', updatePlayerInputs);
+gameModeEl.addEventListener('change', updatePlayerInputs);
+updatePlayerInputs();
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function playSong(song) {
+  if (song && song.sid) {
+    loadTrack(song.sid);
+    const btn = document.getElementById('playBtn');
+    btn.style.display = 'block';
+  }
+}
+
+function hideSongPlayer() {
+  stopPlayback();
+  const btn = document.getElementById('playBtn');
+  btn.style.display = 'none';
+  const np = document.getElementById('nowPlaying');
+  if (np) np.classList.remove('active');
+}
+
+// ─── START GAME ───
+function startGame() {
+  state.mode = gameModeEl.value;
+  state.difficulty = document.getElementById('difficulty').value;
+  state.winCards = parseInt(document.getElementById('winCards').value) || 10;
+
+  const deck = shuffle([...SONGS]);
+
+  if (state.mode === 'cooperative') {
+    state.coopTokens = 5;
+    state.coopTimeline = [];
+    // Give 1 starting card
+    const startCard = deck.pop();
+    state.coopTimeline.push(startCard);
+    state.deck = deck;
+    state.players = [{name: 'Team', tokens: 0, timeline: state.coopTimeline}];
+    const n = parseInt(numPlayersEl.value);
+    // Create turn rotation for coop
+    state.coopPlayerNames = [];
+    for (let i = 0; i < n; i++) state.coopPlayerNames.push(`Player ${i+1}`);
+    state.currentPlayerIdx = 0;
+  } else {
+    const n = parseInt(numPlayersEl.value);
+    const tokensPerPlayer = state.difficulty === 'pro' ? 5 : state.difficulty === 'expert' ? 3 : 2;
+    state.players = [];
+    for (let i = 0; i < n; i++) {
+      const nameEl = document.getElementById(`pname${i}`);
+      const name = (nameEl && nameEl.value.trim()) || `Player ${i+1}`;
+      const startCard = deck.pop();
+      state.players.push({ name, tokens: tokensPerPlayer, timeline: [startCard] });
+    }
+    state.deck = deck;
+    // Player with oldest song goes first
+    let oldestIdx = 0, oldestYear = Infinity;
+    state.players.forEach((p, i) => {
+      if (p.timeline[0].year < oldestYear) { oldestYear = p.timeline[0].year; oldestIdx = i; }
+    });
+    state.currentPlayerIdx = oldestIdx;
+  }
+
+  // Pre-fetch all movie thumbnails
+  const uniqueMovies = [...new Set(SONGS.map(s => s.movie))];
+  uniqueMovies.forEach(m => fetchThumb(m));
+
+  document.getElementById('setup').style.display = 'none';
+  document.getElementById('game').style.display = 'block';
+  drawCard();
+}
+
+// ─── DRAW CARD ───
+function drawCard() {
+  stopPlayback();
+  if (state.deck.length === 0) {
+    endGame(state.mode === 'cooperative' ? null : getBestPlayer());
+    return;
+  }
+  state.currentCard = state.deck.pop();
+  state.phase = 'listen';
+  state.challengerIdx = -1;
+  state.challengePosition = -1;
+  renderGame();
+}
+
+function getBestPlayer() {
+  let best = state.players[0];
+  state.players.forEach(p => { if (p.timeline.length > best.timeline.length) best = p; });
+  return best.name;
+}
+
+function currentPlayer() { return state.players[state.currentPlayerIdx]; }
+
+// ─── RENDER ───
+function renderGame() {
+  const p = currentPlayer();
+  const card = state.currentCard;
+  const isCoop = state.mode === 'cooperative';
+
+  // Header
+  document.getElementById('currentPlayerName').textContent = isCoop
+    ? (state.coopPlayerNames[state.currentPlayerIdx % state.coopPlayerNames.length])
+    : p.name;
+  document.getElementById('currentTokens').textContent = isCoop ? state.coopTokens : p.tokens;
+  document.getElementById('deckCount').textContent = state.deck.length;
+
+  // Coop info
+  const coopInfoEl = document.getElementById('coopInfo');
+  if (isCoop) {
+    coopInfoEl.style.display = 'block';
+    document.getElementById('coopTokens').textContent = state.coopTokens;
+    document.getElementById('coopCards').textContent = state.coopTimeline.length;
+    document.getElementById('coopGoal').textContent = state.winCards;
+  } else {
+    coopInfoEl.style.display = 'none';
+  }
+
+  // Players bar
+  const bar = document.getElementById('playersBar');
+  if (!isCoop) {
+    bar.innerHTML = state.players.map((pl, i) => `
+      <div class="player-card ${i === state.currentPlayerIdx ? 'active' : ''}">
+        <div class="p-name">${pl.name}</div>
+        <div class="p-stats">Cards: ${pl.timeline.length} / ${state.winCards}</div>
+        <div class="p-tokens">&#11088; ${pl.tokens} tokens</div>
+      </div>
+    `).join('');
+  } else {
+    bar.innerHTML = '';
+  }
+
+  // Card display
+  const titleEl = document.getElementById('cardTitle');
+  const movieEl = document.getElementById('cardMovie');
+  const yearEl = document.getElementById('cardYear');
+  const phaseTitle = document.getElementById('phaseTitle');
+  const resultArea = document.getElementById('resultArea');
+  const actions = document.getElementById('actionButtons');
+  resultArea.innerHTML = '';
+
+  if (state.phase === 'listen') {
+    titleEl.textContent = '???';
+    movieEl.textContent = '';
+    yearEl.textContent = '????';
+    yearEl.className = 'song-year hidden-year';
+    phaseTitle.textContent = 'Listen and guess the song!';
+    document.getElementById('songNumber').textContent = '';
+    document.getElementById('cardThumb').outerHTML = `<div class="card-thumb-placeholder" id="cardThumb">&#9834;</div>`;
+    playSong(card);
+    document.getElementById('songCard').style.display = 'none';
+    const tokens = isCoop ? state.coopTokens : p.tokens;
+    actions.innerHTML = `
+      <button class="btn btn-sm btn-success" onclick="goToPlace()">Ready - Place it on the timeline!</button>
+      ${tokens >= 1 ? `<button class="btn btn-sm btn-outline" onclick="skipSong()">Skip (1 token)</button>` : ''}
+      ${tokens >= 3 ? `<button class="btn btn-sm btn-outline" onclick="buySong()">Buy card (3 tokens)</button>` : ''}
+    `;
+  } else if (state.phase === 'place') {
+    titleEl.textContent = '???';
+    movieEl.textContent = 'Where does this song belong?';
+    yearEl.textContent = '????';
+    yearEl.className = 'song-year hidden-year';
+    phaseTitle.textContent = 'Place on the timeline!';
+    document.getElementById('songNumber').textContent = '';
+    document.getElementById('cardThumb').outerHTML = `<div class="card-thumb-placeholder" id="cardThumb">&#9834;</div>`;
+    document.getElementById('songCard').style.display = 'block';
+    actions.innerHTML = '';
+  } else if (state.phase === 'reveal') {
+    titleEl.textContent = card.title;
+    movieEl.textContent = card.movie;
+    yearEl.textContent = card.year;
+    yearEl.className = 'song-year';
+    phaseTitle.textContent = 'Reveal!';
+    document.getElementById('songNumber').textContent = card.year;
+    setCardThumb(card.movie);
+    hideSongPlayer();
+    document.getElementById('songCard').style.display = 'block';
+  }
+
+  // Timeline with placement slots
+  renderTimeline();
+}
+
+function renderTimeline() {
+  const isCoop = state.mode === 'cooperative';
+  const timeline = isCoop ? state.coopTimeline : currentPlayer().timeline;
+  const container = document.getElementById('timeline');
+  const label = document.getElementById('timelineLabel');
+  label.textContent = isCoop ? 'Team Timeline' : `${currentPlayer().name}'s Timeline`;
+
+  const sorted = [...timeline].sort((a, b) => a.year - b.year);
+
+  if (state.phase === 'place') {
+    let html = '';
+    html += `<div class="placement-slot" onclick="placeCard(0)">Before<br>${sorted.length > 0 ? sorted[0].year : '?'}</div>`;
+    sorted.forEach((s, i) => {
+      html += `<div class="timeline-card">
+        ${getThumbHtml(s.movie, 60)}
+        <div class="tc-body"><div class="tc-year">${s.year}</div>
+        <div class="tc-title">${s.title}</div>
+        <div class="tc-movie">${s.movie}</div></div>
+      </div>`;
+      if (i < sorted.length - 1) {
+        html += `<div class="placement-slot" onclick="placeCard(${i + 1})">Between<br>${s.year} & ${sorted[i+1].year}</div>`;
+      }
+    });
+    html += `<div class="placement-slot" onclick="placeCard(${sorted.length})">After<br>${sorted.length > 0 ? sorted[sorted.length-1].year : '?'}</div>`;
+    container.innerHTML = html;
+  } else {
+    container.innerHTML = sorted.map(s => `
+      <div class="timeline-card">
+        ${getThumbHtml(s.movie, 60)}
+        <div class="tc-body"><div class="tc-year">${s.year}</div>
+        <div class="tc-title">${s.title}</div>
+        <div class="tc-movie">${s.movie}</div></div>
+      </div>
+    `).join('');
+  }
+}
+
+// ─── GO TO PLACE PHASE ───
+function goToPlace() {
+  state.phase = 'place';
+  renderGame();
+}
+
+// ─── PLACE CARD ───
+function placeCard(position) {
+  const card = state.currentCard;
+  const isCoop = state.mode === 'cooperative';
+  const timeline = isCoop ? state.coopTimeline : currentPlayer().timeline;
+  const sorted = [...timeline].sort((a, b) => a.year - b.year);
+
+  // Check if placement is correct
+  let correct = false;
+  if (sorted.length === 0) {
+    correct = true;
+  } else if (position === 0) {
+    correct = card.year <= sorted[0].year;
+  } else if (position === sorted.length) {
+    correct = card.year >= sorted[sorted.length - 1].year;
+  } else {
+    correct = card.year >= sorted[position - 1].year && card.year <= sorted[position].year;
+  }
+
+  state.phase = 'reveal';
+  state.placementCorrect = correct;
+  state.placementPosition = position;
+
+  // Reveal card - show movie poster, title, movie, year
+  renderGame();
+
+  const resultArea = document.getElementById('resultArea');
+  const actions = document.getElementById('actionButtons');
+
+  if (correct) {
+    if (isCoop) {
+      resultArea.innerHTML = `<div class="result-banner result-correct">Correct placement!</div>
+        <p style="margin-top:10px;">Did the team correctly guess the <strong>movie</strong> and <strong>song name</strong>?</p>`;
+      actions.innerHTML = `
+        <button class="btn btn-sm btn-success" onclick="coopGuessResult(true)">Yes - Keep card!</button>
+        <button class="btn btn-sm btn-danger" onclick="coopGuessResult(false)">No - Keep card anyway</button>
+      `;
+    } else {
+      if (state.difficulty === 'pro' || state.difficulty === 'expert') {
+        resultArea.innerHTML = `<div class="result-banner result-correct">Correct placement!</div>
+          <p style="margin-top:10px;">Did the player correctly name the <strong>movie</strong> and <strong>song</strong>${state.difficulty === 'expert' ? ' AND <strong>exact year</strong>' : ''}?</p>`;
+        actions.innerHTML = `
+          <button class="btn btn-sm btn-success" onclick="confirmKeep(true)">Yes - Keep card</button>
+          <button class="btn btn-sm btn-danger" onclick="confirmKeep(false)">No - Discard card</button>
+        `;
+      } else {
+        resultArea.innerHTML = `<div class="result-banner result-correct">Correct! Card added to timeline!</div>
+          <p style="margin-top:10px;">Did the player guess the <strong>movie</strong> and <strong>song name</strong>? (Earn 1 token, max 5)</p>`;
+        timeline.push(card);
+        if (timeline.length >= state.winCards) { endGame(currentPlayer().name); return; }
+        actions.innerHTML = `
+          <button class="btn btn-sm btn-success" onclick="earnToken()">Yes - Earn token</button>
+          <button class="btn btn-sm btn-outline" onclick="nextTurn()">No - Next Turn</button>
+        `;
+      }
+    }
+  } else {
+    if (isCoop) {
+      state.coopTokens--;
+      resultArea.innerHTML = `<div class="result-banner result-wrong">Wrong! Lost 1 token. (${state.coopTokens} remaining)</div>`;
+      if (state.coopTokens <= 0) { endGame(null); return; }
+      actions.innerHTML = `<button class="btn btn-sm btn-outline" onclick="nextTurn()">Next Turn</button>`;
+    } else {
+      resultArea.innerHTML = `<div class="result-banner result-wrong">Wrong placement!</div>
+        <p style="margin-top:10px;">Other players can shout HITSTER to challenge!</p>`;
+      actions.innerHTML = `
+        <button class="btn btn-sm btn-danger" onclick="openChallenge()">Someone challenges!</button>
+        <button class="btn btn-sm btn-outline" onclick="discardAndNext()">No challenge - Discard</button>
+      `;
+      // In original mode, can still earn token for guessing movie+song
+      if (state.difficulty === 'original') {
+        const p = currentPlayer();
+        if (p.tokens < 5) {
+          actions.innerHTML += `<button class="btn btn-sm btn-success" onclick="earnToken()">Guessed movie & song (+1 token)</button>`;
+        }
+      }
+    }
+  }
+  renderTimeline();
+}
+
+function coopGuessResult(guessed) {
+  const card = state.currentCard;
+  const timeline = state.coopTimeline;
+  timeline.push(card);
+  if (guessed) {
+    document.getElementById('resultArea').innerHTML += `<div class="result-banner result-correct" style="font-size:1em;">Great guess! Card added.</div>`;
+  } else {
+    document.getElementById('resultArea').innerHTML += `<div class="result-banner result-correct" style="font-size:1em;">Card added to timeline.</div>`;
+  }
+  if (timeline.length >= state.winCards) { endGame('Team'); return; }
+  document.getElementById('actionButtons').innerHTML = `<button class="btn btn-sm btn-success" onclick="nextTurn()">Next Turn</button>`;
+}
+
+function confirmKeep(named) {
+  const p = currentPlayer();
+  const timeline = p.timeline;
+  if (named) {
+    timeline.push(state.currentCard);
+    document.getElementById('resultArea').innerHTML += `<div class="result-banner result-correct" style="font-size:1em;">Card kept!</div>`;
+    if (timeline.length >= state.winCards) { endGame(p.name); return; }
+  } else {
+    document.getElementById('resultArea').innerHTML += `<div class="result-banner result-wrong" style="font-size:1em;">Card discarded - couldn't name it.</div>`;
+  }
+  document.getElementById('actionButtons').innerHTML = `
+    ${!named && state.mode !== 'cooperative' ? `<button class="btn btn-sm btn-danger" onclick="openChallenge()">Someone challenges!</button>` : ''}
+    <button class="btn btn-sm btn-outline" onclick="nextTurn()">Next Turn</button>
+  `;
+}
+
+function earnToken() {
+  const p = currentPlayer();
+  if (p.tokens < 5) {
+    p.tokens++;
+    document.getElementById('currentTokens').textContent = p.tokens;
+  }
+  // Re-render players bar
+  const bar = document.getElementById('playersBar');
+  bar.innerHTML = state.players.map((pl, i) => `
+    <div class="player-card ${i === state.currentPlayerIdx ? 'active' : ''}">
+      <div class="p-name">${pl.name}</div>
+      <div class="p-stats">Cards: ${pl.timeline.length} / ${state.winCards}</div>
+      <div class="p-tokens">&#11088; ${pl.tokens} tokens</div>
+    </div>
+  `).join('');
+  document.getElementById('actionButtons').innerHTML = `<button class="btn btn-sm btn-outline" onclick="nextTurn()">Next Turn</button>`;
+}
+
+// ─── CHALLENGE ───
+function openChallenge() {
+  const overlay = document.getElementById('challengeOverlay');
+  overlay.classList.add('show');
+  const select = document.getElementById('challengerSelect');
+
+  // Show other players who can challenge
+  const others = state.players.filter((p, i) => i !== state.currentPlayerIdx && p.tokens >= 1);
+  if (others.length === 0) {
+    select.innerHTML = '<p>No other players have tokens to challenge!</p>';
+    document.getElementById('challengeTimeline').innerHTML = '';
+    return;
+  }
+  select.innerHTML = '<p>Who is challenging?</p>' +
+    others.map(p => {
+      const idx = state.players.indexOf(p);
+      return `<button class="btn btn-sm btn-danger" style="margin:4px;" onclick="selectChallenger(${idx})">${p.name} (${p.tokens} tokens)</button>`;
+    }).join('');
+  document.getElementById('challengeTimeline').innerHTML = '';
+}
+
+function selectChallenger(idx) {
+  state.challengerIdx = idx;
+  const challenger = state.players[idx];
+  const card = state.currentCard;
+  document.getElementById('challengerSelect').innerHTML = `<p><strong>${challenger.name}</strong> is challenging! Where does "${card.title}" (${card.year}) belong on the current player's timeline?</p>`;
+
+  // Show current player's timeline with slots for challenger to pick
+  const cp = currentPlayer();
+  const sorted = [...cp.timeline].sort((a, b) => a.year - b.year);
+  let html = '';
+  html += `<div class="challenge-slot" onclick="challengePlace(0)">Before ${sorted[0]?.year || '?'}</div>`;
+  sorted.forEach((s, i) => {
+    html += `<span style="font-size:0.75em;color:var(--hitster-gold);">${s.year}</span>`;
+    if (i < sorted.length - 1) {
+      html += `<div class="challenge-slot" onclick="challengePlace(${i+1})">Between ${s.year} & ${sorted[i+1].year}</div>`;
+    }
+  });
+  html += `<div class="challenge-slot" onclick="challengePlace(${sorted.length})">After ${sorted[sorted.length-1]?.year || '?'}</div>`;
+  document.getElementById('challengeTimeline').innerHTML = html;
+}
+
+function challengePlace(position) {
+  const card = state.currentCard;
+  const cp = currentPlayer();
+  const challenger = state.players[state.challengerIdx];
+  const sorted = [...cp.timeline].sort((a, b) => a.year - b.year);
+
+  // Check if challenger's placement is correct
+  let correct = false;
+  if (sorted.length === 0) {
+    correct = true;
+  } else if (position === 0) {
+    correct = card.year <= sorted[0].year;
+  } else if (position === sorted.length) {
+    correct = card.year >= sorted[sorted.length - 1].year;
+  } else {
+    correct = card.year >= sorted[position - 1].year && card.year <= sorted[position].year;
+  }
+
+  const overlay = document.getElementById('challengeOverlay');
+  overlay.classList.remove('show');
+
+  const resultArea = document.getElementById('resultArea');
+  const actions = document.getElementById('actionButtons');
+
+  if (correct) {
+    // Challenger steals the card!
+    challenger.tokens--;
+    challenger.timeline.push(card);
+    resultArea.innerHTML = `<div class="result-banner result-correct">${challenger.name} correctly challenged and steals the card!</div>`;
+    if (challenger.timeline.length >= state.winCards) { endGame(challenger.name); return; }
+  } else {
+    // Challenger loses token
+    challenger.tokens--;
+    resultArea.innerHTML = `<div class="result-banner result-wrong">${challenger.name}'s challenge failed! Lost 1 token.</div>`;
+  }
+  actions.innerHTML = `<button class="btn btn-sm btn-outline" onclick="nextTurn()">Next Turn</button>`;
+  renderTimeline();
+  // Update player bar
+  const bar = document.getElementById('playersBar');
+  bar.innerHTML = state.players.map((pl, i) => `
+    <div class="player-card ${i === state.currentPlayerIdx ? 'active' : ''}">
+      <div class="p-name">${pl.name}</div>
+      <div class="p-stats">Cards: ${pl.timeline.length} / ${state.winCards}</div>
+      <div class="p-tokens">&#11088; ${pl.tokens} tokens</div>
+    </div>
+  `).join('');
+}
+
+function cancelChallenge() {
+  document.getElementById('challengeOverlay').classList.remove('show');
+  document.getElementById('actionButtons').innerHTML = `<button class="btn btn-sm btn-outline" onclick="nextTurn()">Next Turn</button>`;
+}
+
+// ─── TOKEN ACTIONS ───
+function skipSong() {
+  const isCoop = state.mode === 'cooperative';
+  if (isCoop) {
+    state.coopTokens--;
+  } else {
+    currentPlayer().tokens--;
+  }
+  // Show the skipped card's answer before moving on
+  const card = state.currentCard;
+  stopPlayback();
+  state.phase = 'reveal';
+  renderGame();
+  const resultArea = document.getElementById('resultArea');
+  resultArea.innerHTML = `<div class="result-banner result-wrong" style="font-size:1em;">Skipped! The answer was:</div>`;
+  document.getElementById('actionButtons').innerHTML = `<button class="btn btn-sm btn-outline" onclick="drawCard()">Next Song</button>`;
+}
+
+function buySong() {
+  const isCoop = state.mode === 'cooperative';
+  if (isCoop) {
+    if (state.coopTokens < 3) return;
+    state.coopTokens -= 3;
+    const card = state.deck.pop();
+    if (card) state.coopTimeline.push(card);
+    if (state.coopTimeline.length >= state.winCards) { endGame('Team'); return; }
+  } else {
+    const p = currentPlayer();
+    if (p.tokens < 3) return;
+    p.tokens -= 3;
+    const card = state.deck.pop();
+    if (card) p.timeline.push(card);
+    if (p.timeline.length >= state.winCards) { endGame(p.name); return; }
+  }
+  // Skip next turn for this player (buy = skip turn)
+  nextTurn();
+}
+
+function discardAndNext() {
+  nextTurn();
+}
+
+// ─── NEXT TURN ───
+function nextTurn() {
+  if (state.mode === 'cooperative') {
+    state.currentPlayerIdx = (state.currentPlayerIdx + 1) % state.coopPlayerNames.length;
+  } else {
+    state.currentPlayerIdx = (state.currentPlayerIdx + 1) % state.players.length;
+  }
+  drawCard();
+}
+
+// ─── END GAME ───
+function endGame(winnerName) {
+  document.getElementById('game').style.display = 'none';
+  document.getElementById('winner').style.display = 'block';
+  if (winnerName) {
+    document.getElementById('winnerName').textContent = winnerName;
+    document.querySelector('#winner h1').textContent = 'HITSTER!';
+    document.querySelector('#winner p').textContent = 'is the Disney Hitster Champion!';
+  } else {
+    document.getElementById('winnerName').textContent = 'Game Over';
+    document.querySelector('#winner h1').textContent = 'Better luck next time!';
+    document.querySelector('#winner p').textContent = state.mode === 'cooperative'
+      ? 'The team ran out of tokens!'
+      : 'The deck ran out!';
+  }
+}
+</script>
+</body>
+</html>
